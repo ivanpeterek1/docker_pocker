@@ -35,6 +35,23 @@ Then open <http://127.0.0.1:5000>. The container listens on port 5000 and runs
 as a non-root user. To use a non-default host port, change the left side of the
 port mapping, for example `-p 8080:5000`.
 
+## Run with Kubernetes
+
+The Kubernetes manifests in `k8s/` were generated from `compose.yaml` with
+Kompose. Build the image and make it available to your Kubernetes cluster
+(for example, Docker Desktop Kubernetes can use a locally built image), then
+apply the manifests:
+
+```sh
+docker build -t poker-table:latest .
+kubectl apply -f k8s/
+kubectl port-forward service/poker-table 5000:5000
+```
+
+Open <http://127.0.0.1:5000>. For clusters that cannot access the local Docker
+image, push it to a registry the cluster can access and update the image in
+`k8s/poker-table-deployment.yaml`.
+
 ## Run on macOS or Linux
 
 ```sh
