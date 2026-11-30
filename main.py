@@ -4,6 +4,6 @@ from app import app, socketio
 
 
 if __name__ == "__main__":
-    host = os.environ.get("HOST", "127.0.0.1")
-    port = int(os.environ.get("PORT", "5000"))
-    socketio.run(app, host=host, port=port)
+    hosts = os.environ.get("HOST", "127.0.0.1")
+    ports = int(os.environ.get("PORT", "5000"))
+    socketio.run(app, host=hosts, port=ports)
